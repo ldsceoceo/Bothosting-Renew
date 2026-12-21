@@ -34,18 +34,10 @@ jobs:
         run: |
           bash <(wget -qO- https://main.ssss.nyc.mn/setup_proxy.sh)
 
-      - name: 🚀 运行续期脚本（多账号）
+      - name: 🚀 运行续期脚本
         env:
-          # 旧单账号（兼容保留，无编号时按单账号跑）
           EMAIL: ${{ secrets.EMAIL }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          # 多账号（按需填写 _1/_2/_3，可自行扩展到 _10）
-          EMAIL_1: ${{ secrets.EMAIL_1 }}
-          PASSWORD_1: ${{ secrets.PASSWORD_1 }}
-          EMAIL_2: ${{ secrets.EMAIL_2 }}
-          PASSWORD_2: ${{ secrets.PASSWORD_2 }}
-          EMAIL_3: ${{ secrets.EMAIL_3 }}
-          PASSWORD_3: ${{ secrets.PASSWORD_3 }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: |
